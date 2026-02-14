@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Lành 💖</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: black;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    text-align: center;
+}
+
+.container {
+    position: relative;
+    width: 100%;
+}
+
+h1 {
+    color: #ff4d6d;
+    margin-bottom: 30px;
+}
+
+button {
+    padding: 12px 25px;
+    margin: 15px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.yes {
+    background: #ff4d6d;
+    color: white;
+}
+
+.yes:hover {
+    background: #ff1e4d;
+}
+
+.no {
+    position: absolute;
+    background: gray;
+    color: white;
+    pointer-events: none; /* Không bấm được */
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="game">
+    <h1 id="question">Em bé Lành có nhớ em không? 🥺</h1>
+    <button class="yes" onclick="nextQuestion()">Có 💖</button>
+    <button class="no" id="noBtn">Không 😏</button>
+</div>
+
+<script>
+let step = 0;
+let noBtn = document.getElementById("noBtn");
+
+// Nút Không né nhẹ khi chuột lại gần
+document.addEventListener("mousemove", function(e) {
+    let rect = noBtn.getBoundingClientRect();
+    let distance = Math.hypot(
+        e.clientX - (rect.left + rect.width/2),
+        e.clientY - (rect.top + rect.height/2)
+    );
+
+    if (distance < 120) {
+        let x = Math.random() * (window.innerWidth - rect.width);
+        let y = Math.random() * (window.innerHeight - rect.height);
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+    }
+});
+
+function nextQuestion() {
+    if (step === 0) {
+        document.getElementById("question").innerHTML =
+            "Em bé Lành có yêu em không? 💘";
+        step++;
+    } else {
+        showValentine();
+    }
+}
+
+function showValentine() {
+    document.getElementById("game").innerHTML = `
+        <div style="animation: fadeIn 1s;">
+            <h1>Happy Valentine's Day ❤️</h1>
+            <p>
+            Cảm ơn em bé đã xuất hiện trong cuộc đời em.<br>
+            Ở bên em là điều hạnh phúc nhất của em 💖<br><br>
+            Anh mong chúng ta sẽ cùng nhau đi thật xa.
+            </p>
+            <h2 style="color:#ff4d6d; margin-top:30px;">
+            Thịnh yêu em bé Lành của Thịnh rất nhiều
+            </h2>
+        </div>
+    `;
+}
+</script>
+
+</body>
+</html>
